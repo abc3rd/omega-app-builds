@@ -1,5 +1,11 @@
 name: Build Play bundles
-on: [workflow_dispatch, push]
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "Short name of one app to build (blank builds all)"
+        required: false
 jobs:
   bundle:
     runs-on: ubuntu-latest
@@ -10,7 +16,9 @@ jobs:
       - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.14.3" }
-      - run: gradle :app:bundleRelease --no-daemon
+      - run: |
+          if [ -n "${{ inputs.app }}" ]; then T=":app:bundle${{ inputs.app }}Release"; T=$(echo "$T" | sed -E 's/bundle(.)/bundle\U\1/'); else T=":app:bundleRelease"; fi
+          gradle "$T" --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: unsigned-bundles
