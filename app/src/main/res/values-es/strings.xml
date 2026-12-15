@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fallback_no_network_message">Se requiere conexión a internet para cargar esta aplicación.</string>
+</resources>

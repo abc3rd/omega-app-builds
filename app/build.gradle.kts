@@ -1,4 +1,5 @@
 import groovy.json.JsonSlurper
+import java.net.URI
 
 plugins { id("com.android.application") }
 
@@ -23,7 +24,7 @@ android {
                 versionCode = (a["versionCode"] as Number).toInt()
                 versionName = a["versionName"] as String
                 val url = a["url"] as String
-                val host = java.net.URI(url).host
+                val host = URI(url).host
                 manifestPlaceholders["hostName"] = host
                 manifestPlaceholders["defaultUrl"] = url
                 resValue("string", "appName", a["name"] as String)
@@ -32,8 +33,9 @@ android {
             }
         }
     }
-    sourceSets { apps.keys.forEach { id -> getByName(id).res.srcDirs("../apps/$id/res") } }
+    sourceSets { apps.keys.forEach { id -> getByName(id).res.directories.add("../apps/$id/res") } }
+    buildFeatures { resValues = true }
     buildTypes { release { isMinifyEnabled = false } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
-dependencies { implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.5.0") }
+dependencies { implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.6.2") }

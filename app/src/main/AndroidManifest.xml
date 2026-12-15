@@ -6,7 +6,8 @@
         <intent><action android:name="android.support.customtabs.action.CustomTabsService" /></intent>
     </queries>
     <application android:allowBackup="true" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
-        android:label="@string/appName" android:supportsRtl="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+        android:label="@string/appName" android:supportsRtl="true" android:localeConfig="@xml/locales_config"
+        android:theme="@android:style/Theme.Translucent.NoTitleBar">
         <meta-data android:name="asset_statements" android:resource="@string/assetStatements" />
         <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity" android:exported="true"
             android:label="@string/launcherName" android:alwaysRetainTaskState="true">
