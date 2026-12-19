@@ -1,7 +1,7 @@
 {
   "name": "Deterministic Dashboard",
   "packageId": "com.omegaui.deterministicdashboard",
-  "url": "https://deterministic-dashboard.omegaui.com/",
+  "url": "https://deterministic-dashboard.omegaui.com/?platform=android",
   "versionCode": 1,
   "versionName": "1.0.0"
 }
