@@ -38,4 +38,7 @@ android {
     buildTypes { release { isMinifyEnabled = false } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
-dependencies { implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.6.2") }
+dependencies {
+    implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.6.2")
+    add("deterministicdashboardImplementation", "com.google.androidbrowserhelper:billing:1.2.0")
+}
