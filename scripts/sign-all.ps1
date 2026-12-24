@@ -38,7 +38,8 @@ if (-not $bundles) { Write-Error "No .aab files found in $InputDir"; exit 1 }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
 foreach ($b in $bundles) {
-  $dst = Join-Path $OutDir ($b.BaseName -replace '-unsigned$', '' | ForEach-Object { "$_-signed.aab" })
+  $name = ($b.BaseName -replace '-unsigned$', '') + '-signed.aab'
+  $dst = Join-Path $OutDir $name
   Copy-Item $b.FullName $dst -Force
 
   & $jarsigner -keystore $ks -storepass $ksPass -keypass $keyPass `
