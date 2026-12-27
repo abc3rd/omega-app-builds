@@ -46,8 +46,9 @@ foreach ($b in $bundles) {
     -sigalg SHA256withRSA -digestalg SHA-256 $dst $alias | Out-Null
   if ($LASTEXITCODE -ne 0) { throw "jarsigner failed for $($b.Name)" }
 
-  & $jarsigner -verify -strict $dst | Out-Null
-  if ($LASTEXITCODE -ne 0) { throw "signature verification failed for $($b.Name)" }
+  # No -strict: it fails every self-signed upload key. An unsigned file also exits 0, so read the answer too.
+  $check = (& $jarsigner -verify $dst) -join "`n"
+  if ($LASTEXITCODE -ne 0 -or $check -notmatch 'jar verified') { throw "signature verification failed for $($b.Name)" }
 
   $cert = (& $keytool -printcert -jarfile $dst | Select-String "SHA256:" | Select-Object -First 1).ToString().Trim()
   Write-Host "SIGNED OK | $(Split-Path $dst -Leaf) | size=$((Get-Item $dst).Length) | cert_$cert"
