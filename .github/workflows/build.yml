@@ -1,11 +1,7 @@
-name: Build Play bundles
+name: AI Router test build (unsigned, not for release)
 on:
   push:
-  workflow_dispatch:
-    inputs:
-      app:
-        description: "Short name of one app to build (blank builds all)"
-        required: false
+    branches: [claude/ai-router-test-build]
 jobs:
   bundle:
     runs-on: ubuntu-latest
@@ -17,10 +13,23 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "9.5.0" }
-      - run: |
-          if [ -n "${{ inputs.app }}" ]; then T=":app:bundle${{ inputs.app }}Release"; T=$(echo "$T" | sed -E 's/bundle(.)/bundle\U\1/'); else T=":app:bundleRelease"; fi
-          gradle "$T" --no-daemon
+      - run: gradle :app:bundleAirouterRelease --no-daemon
+      - name: Read the finished bundle
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download -R google/bundletool -p 'bundletool-all-*.jar' -O bundletool.jar
+          AAB=$(ls app/build/outputs/bundle/airouterRelease/*.aab)
+          java -jar bundletool.jar dump manifest --bundle="$AAB" > manifest.xml
+          say() { echo "::notice title=$1::$2"; }
+          one() { grep -oE "$1=\"[^\"]*\"" manifest.xml | head -1; }
+          say package "$(grep -oE ' package="[^"]*"' manifest.xml | head -1)"
+          say version "$(one android:versionCode) $(one android:versionName) $(one android:minSdkVersion) $(one android:targetSdkVersion)"
+          say permissions "$(grep -oE '<uses-permission[^>]*android:name="[^"]*"' manifest.xml | grep -oE 'name="[^"]*"' | sort -u | tr '\n' ' ')"
+          say location "$(grep -ciE 'LOCATION' manifest.xml || true) lines mention location"
+          say address "$(grep -A3 'trusted.DEFAULT_URL' manifest.xml | grep -oE 'android:value="[^"]*"' | head -1)"
+          say signature "$(jarsigner -verify "$AAB" 2>&1 | grep -iE 'unsigned|verified' | head -1)"
+          say file "$(basename "$AAB") $(stat -c %s "$AAB") bytes sha256 $(sha256sum "$AAB" | cut -c1-64)"
       - uses: actions/upload-artifact@v4
         with:
-          name: unsigned-bundles
-          path: app/build/outputs/bundle/**/*.aab
+          name: airouter-unsigned-test
+          path: app/build/outputs/bundle/airouterRelease/*.aab
