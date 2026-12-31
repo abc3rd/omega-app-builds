@@ -14,7 +14,7 @@ fun esc(s: String) = s.replace("\"", "\\\"")
 android {
     namespace = "com.omegaui.twa"
     compileSdk = 36
-    defaultConfig { minSdk = 23; targetSdk = 36 }
+    defaultConfig { minSdk = 24; targetSdk = 36 }
     flavorDimensions += "app"
     productFlavors {
         apps.forEach { (id, a) ->

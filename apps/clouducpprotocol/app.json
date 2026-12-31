@@ -1,7 +1,7 @@
 {
-  "name": "Cloud UCP Protocol",
-  "packageId": "com.omegaui.clouducpprotocol",
-  "url": "https://cloud-ucp-protocol.omegaui.com/",
-  "versionCode": 1,
-  "versionName": "1.0.0"
+    "name":  "Cloud UCP Protocol",
+    "packageId":  "com.omegaui.clouducpprotocol",
+    "url":  "https://cloud-ucp-protocol.omegaui.com/",
+    "versionCode":  2,
+    "versionName":  "1.0.1"
 }

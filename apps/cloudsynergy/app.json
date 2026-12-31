@@ -1,7 +1,7 @@
 {
-  "name": "Cloud Synergy",
-  "packageId": "com.omegaui.cloudsynergy",
-  "url": "https://cloud-synergy.omegaui.com/",
-  "versionCode": 1,
-  "versionName": "1.0.0"
+    "name":  "Cloud Synergy",
+    "packageId":  "com.omegaui.cloudsynergy",
+    "url":  "https://cloud-synergy.omegaui.com/",
+    "versionCode":  2,
+    "versionName":  "1.0.1"
 }
